@@ -1,0 +1,8 @@
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\test.exe
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\appsettings.Development.json
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\appsettings.json
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\test.dll
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\test.deps.json
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\test.runtimeconfig.json
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\test.pdb
+C:\Users\mrobe\OneDrive\Documentos\DAW 2\testMVC\testMVC\bin\Release\net8.0\publish\Newtonsoft.Json.dll

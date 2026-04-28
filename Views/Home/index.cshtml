@@ -1,0 +1,122 @@
+@model List<test.Models.ChampionData>
+
+<div class="dynamic-background"></div>
+<div class="global-overlay"></div>
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="lol-title-3d">RUNETERRA</h1>
+        <p class="subtitle">DESCUBRE TUS LEYENDAS</p>
+        <div class="scroll-down-arrow"></div>
+    </div>
+</div>
+
+<div class="main-content-wrapper">
+    <div class="carousel-container">
+        <div class="carousel-3d">
+            @foreach (var champion in Model.Take(10))
+            {
+                
+                var splashUrl = $"https://ddragon.leagueoflegends.com/cdn/img/champion/loading/{champion.Id}_0.jpg";
+                
+                <div class="carousel-item-3d" data-splash="@splashUrl">
+                    <div class="lol-card hextech-border">
+                        <img src="@splashUrl" class="card-img-loading" alt="@champion.Name">
+                        
+                        <div class="card-overlay"></div>
+
+                        <div class="card-content">
+                            <div class="card-header text-center">
+                                <h2 class="champion-name lol-gold-text h6">@champion.Name</h2>
+        
+                                <span class="champion-title text-uppercase d-block">@champion.Title</span>
+                            </div>
+
+                            <p class="champion-blurb text-center">@champion.Blurb</p>
+                        
+
+                            <div class="stats-runes border-top-hextech">
+                                <div class="stat-rune attack">
+                                    <span class="rune-icon">⚔️</span>
+                                    <div class="progress-hextech"><div class="bar" style="width: @(champion.Info.attack * 10)%;"></div></div>
+                                </div>
+                                <div class="stat-rune defense">
+                                    <span class="rune-icon">🛡️</span>
+                                    <div class="progress-hextech"><div class="bar" style="width: @(champion.Info.defense * 10)%;"></div></div>
+                                </div>
+                                <div class="stat-rune magic">
+                                    <span class="rune-icon">🔮</span>
+                                    <div class="progress-hextech"><div class="bar" style="width: @(champion.Info.magic * 10)%;"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        </div>
+    </div>
+
+    <hr class="hextech-divider my-5">
+
+    <div class="container pb-5">
+        <div class="row justify-content-center mb-5">
+            <div class="col-md-6">
+                <div class="search-wrapper hextech-border">
+                    <input type="text" id="searchBar" aria-label="Buscar campeón de League of Legends" placeholder="Buscar campeón..." class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="championGrid">
+            @foreach (var champion in Model)
+            {
+                <div class="col-md-3 mb-4 champion-card-wrapper">
+                    <div class="mini-lol-card hextech-border-sm">
+                        <img src="https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/@(champion.Image.Full)"
+                             class="mini-card-img" alt="Imagen del campeón @champion.Name">
+                        <div class="mini-card-body text-center">
+                            <h6 class="lol-gold-text mb-0">@champion.Name</h6>
+                            <small class="text-muted d-block mb-1">@champion.Title</small>
+                            @foreach(var tag in champion.Tags.Take(1)) {
+                                <span class="badge badge-lol">@tag</span>
+                            }
+                            <p class="champion-blurb text-center">@champion.Blurb</p>
+
+                            <div class="stats-runes border-top-hextech">
+                                <div class="stat-rune attack">
+                                    <span class="rune-icon">⚔️</span>
+                                    <div class="progress-hextech">
+                                        <div class="bar" style="width: @(champion.Info.attack * 10)%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-rune defense">
+                                    <span class="rune-icon">🛡️</span>
+                                    <div class="progress-hextech">
+                                        <div class="bar" style="width: @(champion.Info.defense * 10)%;"></div>
+                                    </div>
+                                </div>
+                                <div class="stat-rune magic">
+                                    <span class="rune-icon">🔮</span>
+                                    <div class="progress-hextech">
+                                        <div class="bar" style="width: @(champion.Info.magic * 10)%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+@section Styles {
+    <link rel="stylesheet" href="~/css/index.css" asp-append-version="true" />
+}
+
+@section Scripts {
+    <script src="~/js/index.js" asp-append-version="true"></script>
+}
+

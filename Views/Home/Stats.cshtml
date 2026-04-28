@@ -1,0 +1,130 @@
+﻿@model List<test.Models.ChampionData>
+
+<div class="stats-page-wrapper">
+    <div class="container pt-5 mt-5">
+        <div class="text-center mb-5">
+            <h1 class="stats-title lol-gold-text">DATA CENTER HEXTECH</h1>
+            <p class="stats-subtitle">ANÁLISIS DETALLADO DE ATRIBUTOS</p>
+        </div>
+
+        <div class="table-responsive hextech-border p-1">
+            <table class="table table-dark table-hover lol-stats-table mb-0">
+                <thead>
+                    <tr>
+                        <th>Campeón</th>
+                        <th>HP</th>
+                        <th>Mana</th>
+                        <th>Armor</th>
+                        <th>MR</th>
+                        <th>Range</th>
+                        <th>MS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var champion in Model)
+                    {
+                        <tr>
+                            <td class="align-middle">
+                                <div class="d-flex align-items-center">
+                                    <div class="champion-mini-img-border">
+                                        <img src="https://ddragon.leagueoflegends.com/cdn/14.3.1/img/champion/@(champion.Image.Full)" class="mini-card-img" alt="Imagen del campeón @champion.Name" width="40">
+                                    </div>
+                                    <div class="ms-3">
+                                        <div class="fw-bold lol-gold-text">@champion.Name</div>
+                                        <div class="text-muted small">@champion.Title</div>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <td class="align-middle stats-val">@champion.Stats.hp</td>
+                            <td class="align-middle stats-val">@champion.Stats.mp</td>
+                            <td class="align-middle stats-val">@champion.Stats.armor</td>
+                            <td class="align-middle stats-val">@champion.Stats.spellblock</td>
+                            <td class="align-middle stats-val">@champion.Stats.attackrange</td>
+                            <td class="align-middle stats-val">@champion.Stats.movespeed</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stats-page-wrapper {
+        min-height: 100vh;
+        background: radial-gradient(circle at top, var(--lol-blue-medium) 0%, var(--lol-blue-dark) 100%);
+        padding-bottom: 100px;
+    }
+
+    .stats-title {
+        font-size: 3rem;
+        font-weight: 900;
+        letter-spacing: 5px;
+        margin-bottom: 0;
+        text-shadow: 0 0 20px rgba(200, 155, 60, 0.4);
+    }
+
+    .stats-subtitle {
+        color: var(--lol-hextech);
+        letter-spacing: 3px;
+        font-size: 0.9rem;
+        font-weight: bold;
+    }
+
+    .lol-stats-table {
+        background-color: rgba(1, 10, 19, 0.8) !important;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .lol-stats-table thead th {
+        background: var(--lol-blue-medium);
+        color: var(--lol-gold);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+        padding: 15px;
+        border-bottom: 2px solid var(--lol-gold) !important;
+    }
+
+    .lol-stats-table tbody tr {
+        transition: background 0.3s ease;
+        border-bottom: 1px solid rgba(200, 155, 60, 0.1);
+    }
+
+    .lol-stats-table tbody tr:hover {
+        background: rgba(11, 198, 227, 0.05) !important;
+    }
+
+    .stats-val {
+        font-family: 'Courier New', Courier, monospace;
+        color: var(--lol-gold-light);
+        font-weight: bold;
+    }
+
+    .champion-mini-img-border {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--lol-gold);
+        padding: 2px;
+        background: var(--lol-blue-dark);
+        border-radius: 2px;
+    }
+
+    .champion-mini-img-border img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hextech-border {
+        border: 1px solid var(--lol-gold);
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5), inset 0 0 10px rgba(200, 155, 60, 0.2);
+    }
+
+    .text-muted{
+        color: var(--lol-gold-light) !important;
+        font-size: 0.9rem;
+    }
+</style>
